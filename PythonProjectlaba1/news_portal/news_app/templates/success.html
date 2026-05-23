@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Успех{% endblock %}
+{% block content %}
+<div class="alert alert-success text-center">
+    <h3>✅ Новость успешно добавлена!</h3>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-3">На главную</a>
+    <a href="{% url 'add_news' %}" class="btn btn-outline-secondary mt-3">Добавить ещё</a>
+</div>
+{% endblock %}

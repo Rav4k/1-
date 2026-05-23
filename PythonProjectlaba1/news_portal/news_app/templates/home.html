@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Главная - Все новости{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">📌 Последние новости</h1>
+
+{% if news_list %}
+    <div class="row">
+        {% for news in news_list %}
+            <div class="col-md-4 mb-3">
+                <div class="card {% if news.date == today %}today-news{% endif %}">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'news_detail' news.id %}">{{ news.title }}</a>
+                        </h5>
+                        <p class="card-text">{{ news.summary|truncatechars:100 }}</p>
+                        <p class="text-muted">{{ news.date }}</p>
+                        <a href="{% url 'news_detail' news.id %}" class="btn btn-sm btn-primary">Читать</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Пока нет ни одной новости. <a href="{% url 'add_news' %}">Добавьте первую новость</a>.
+    </div>
+{% endif %}
+{% endblock %}

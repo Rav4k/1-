@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ news.title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h2>{{ news.title }}</h2>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">Дата: {{ news.date }}</p>
+        <h5>Краткое описание</h5>
+        <p>{{ news.summary }}</p>
+        <h5>Полный текст</h5>
+        <p>{{ news.content|linebreaks }}</p>
+        <a href="{% url 'home' %}" class="btn btn-secondary">← Назад</a>
+    </div>
+</div>
+{% endblock %}
